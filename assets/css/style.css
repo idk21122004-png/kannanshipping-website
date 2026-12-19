@@ -641,3 +641,13 @@ a.service-item:hover .icon-ring { background: var(--sky); border-color: var(--sk
   .js [data-reveal] { opacity: 1; transform: none; }
   .js [data-reveal-img] { clip-path: none; }
 }
+
+/* Branch addresses */
+.branch-addr { font-style: normal; font-size: 13px; line-height: 1.6; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.14); opacity: 0.85; }
+.branch-card.is-hq .branch-addr { border-top-color: rgba(3, 26, 36, 0.14); }
+.offices .h2 { margin: 14px 0 clamp(32px, 4vw, 48px); max-width: 640px; }
+.offices-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; }
+.offices-grid .branch-card h3 { margin-bottom: 0; }
+.offices-grid .branch-addr { font-size: 14px; }
+@media (max-width: 1180px) { .offices-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .offices-grid { grid-template-columns: minmax(0, 1fr); } }
