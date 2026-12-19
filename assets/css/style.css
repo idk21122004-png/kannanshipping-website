@@ -502,12 +502,7 @@ a.cover-lg { cursor: zoom-in; }
 @media (max-width: 760px) { .loader-tag { display: none; } }
 
 .footer-card { overflow: hidden; container-type: inline-size; }
-.footer-wordmark {
-  font-family: var(--f-display); font-weight: 700; color: var(--ink);
-  font-size: 11.35cqi;
-  line-height: 0.78; letter-spacing: -0.055em; white-space: nowrap;
-  margin: 8px 0 -0.16em; text-align: center; user-select: none;
-}
+
 
 h1, h2, h3, .statement, .pull-quote { text-wrap: balance; }
 p, li { text-wrap: pretty; }
@@ -651,3 +646,11 @@ a.service-item:hover .icon-ring { background: var(--sky); border-color: var(--sk
 .offices-grid .branch-addr { font-size: 14px; }
 @media (max-width: 1180px) { .offices-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .offices-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Phone numbers: label column keeps numbers aligned */
+.phone-list { display: grid; gap: 10px; margin: 2px 0; }
+.phone-list > div { display: grid; grid-template-columns: 36px auto; align-items: baseline; }
+.phone-list dt { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.5; }
+.phone-list dd { margin: 0; display: flex; flex-direction: column; gap: 1px; }
+.phone-list dd a { font-variant-numeric: tabular-nums; }
+.phone-list small { display: block; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; opacity: 0.6; margin: 0; }
