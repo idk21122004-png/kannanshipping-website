@@ -654,3 +654,6 @@ a.service-item:hover .icon-ring { background: var(--sky); border-color: var(--sk
 .phone-list dd { margin: 0; display: flex; flex-direction: column; gap: 1px; }
 .phone-list dd a { font-variant-numeric: tabular-nums; }
 .phone-list small { display: block; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; opacity: 0.6; margin: 0; }
+.form-status.is-ok { color: #1f7a4d; font-weight: 500; }
+.form-status.is-error { color: #c0392b; font-weight: 500; }
+.form-card button[disabled] { opacity: 0.6; cursor: progress; }

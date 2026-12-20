@@ -105,28 +105,50 @@
     });
   }
 
-  /* ---------- Contact form → email ---------- */
+  /* ---------- Contact form → sent straight to admin@ via FormSubmit ---------- */
   var form = document.querySelector("[data-quote-form]");
   if (form) {
+    var status = form.querySelector(".form-status");
+    var button = form.querySelector("button[type=submit]");
+    var setStatus = function (text, kind) {
+      if (!status) return;
+      status.textContent = text;
+      status.className = "form-status" + (kind ? " is-" + kind : "");
+    };
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
       var d = new FormData(form);
-      var subject = "Quote request — " + d.get("company") + " (" + d.get("service") + ")";
-      var body = [
-        "Name: " + d.get("name"),
-        "Company: " + d.get("company"),
-        "Phone: " + d.get("phone"),
-        "Email: " + d.get("email"),
-        "Service: " + d.get("service"),
-        "",
-        "Shipment details:",
-        d.get("message") || "-"
-      ].join("\n");
-      window.location.href = "mailto:kannan@kannanshipping.com?subject=" +
-        encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      var status = form.querySelector(".form-status");
-      if (status) status.textContent = "Opening your email app with the quote details…";
+      if (d.get("_honey")) return; // spam bot filled the hidden field
+      var payload = {
+        "Name": d.get("name"),
+        "Company": d.get("company"),
+        "Phone": d.get("phone"),
+        "Email": d.get("email"),
+        "Service": d.get("service"),
+        "Shipment details": d.get("message") || "-",
+        "_subject": "New quote request — " + d.get("company") + " (" + d.get("service") + ")",
+        "_replyto": d.get("email"),
+        "_template": "table",
+        "_captcha": "false"
+      };
+      button.disabled = true;
+      setStatus("Sending your request…", "");
+      fetch(form.getAttribute("data-endpoint"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (!res.ok || String(res.j.success) !== "true") throw new Error(res.j.message || "Send failed");
+          form.reset();
+          setStatus("Thank you! Your quote request has been sent — our team will get back to you shortly.", "ok");
+        })
+        .catch(function () {
+          setStatus("Sorry, it couldn’t be sent right now. Please email admin@kannanshipping.com or call +91 461 4801456.", "error");
+        })
+        .then(function () { button.disabled = false; });
     });
   }
 
